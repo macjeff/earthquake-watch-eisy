@@ -231,6 +231,14 @@ def setup(ctl):
         ctl.poly.addNode(node)
     time.sleep(3)
     ctl._ready = True
+    # values sent while the eisy was still adding the nodes can be lost, so send them all once more
+    threading.Timer(60.0, resend, args=(ctl,)).start()
+
+
+def resend(ctl):
+    with LOCK:
+        for node in ctl._nodes.values():
+            node.reportDrivers()
 
 
 def interval(ctl):
