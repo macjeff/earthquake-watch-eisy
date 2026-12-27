@@ -1,5 +1,7 @@
 # Earthquake Watch for eisy
 
+NEW in 1.1: Now supports UD Mobile and Alexa direct alerts (requires the [Alexa Devices plugin](https://github.com/macjeff/alexa-devices-eisy)).
+
 ![Earthquake Watch](earthquake-watch.png)
 
 Earthquake Watch tells you when an earthquake happens near you, with its size, distance, direction, depth and time, so your programs can alert you. It also shows the biggest quake in the world this week and the closest one to you. Free U.S. Geological Survey data, no account and no key.
@@ -22,7 +24,34 @@ Good to know: this is not an early warning system. Quakes appear minutes after t
 
 FULLY COMPATIBLE WITH NEW EISY PLUGINS.
 
+## Phone alerts (UD Mobile)
+
+Supports direct UD Mobile alerts, with no program to write: a new earthquake within your distance, with its size and how far away it was. Off until you turn them on.
+
+1. On your phone, install the UD Mobile app, sign in to this eisy and allow notifications.
+2. In this plugin's Configuration, add a custom parameter named `phone_alerts` with the value `yes`, and Save.
+3. Optional: to alert one UD Mobile group only, add `alert_group` with the group's name exactly as UD Mobile shows it.
+4. Optional: add `alert_skip` with the alerts you do not want, separated by commas: quake.
+5. Reload the eisy page, open the Earthquake Watch Controller node and press **Send Test Alert**.
+
+## Alexa alerts
+
+Supports Alexa alerts (requires the Alexa Devices plugin): your Echo says the same alerts. Off until you turn them on.
+
+1. Install **Alexa Devices**, version 2.1 or newer, from the eisy plugin store, and sign it in to Amazon. Page: https://github.com/macjeff/alexa-devices-eisy Forum: https://forum.universal-devices.com/topic/47873-alexa-devices-21-speaks-for-other-plugins/
+2. In this plugin's Configuration, add `alexa_alerts` with the value `yes`, and Save.
+3. Choose the Echo: `alexa_device` is its number in the Alexa Devices Target list (empty or 0 = All Devices).
+4. Optional: `alexa_message` for your own wording, with {what} where the alert goes. Start it with `[announce]` for a chime.
+5. Press **Send Test Alert**. The Echo says it within a few seconds.
+
+`alert_skip` applies to both. Alerts are checked once a minute, starting a few minutes after the plugin starts. They are extra notice only.
+
 ## Changelog
+
+### 1.1.0 - December 27, 2026
+
+- New: direct UD Mobile alerts and Alexa alerts, off until you turn them on
+- New: Send Test Alert command on the controller node
 
 1.0.0 - December 27, 2026
 - First store release.

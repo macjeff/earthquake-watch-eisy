@@ -21,7 +21,7 @@ class Controller(udi_interface.Node):
         # Synchronization for __start()'s wait-for-configDone gate (see __configDoneHandler).
         self.configDone = threading.Condition()
         self.configDoneAlready = False
-        self.poly.setCustomParamsDoc('## Earthquake Watch settings\n\n- **zip_code**: your 5 digit U.S. zip code. It is sent to the free zippopotam.us service once to find your map position.\n- **radius_miles**: how far out to look. Default 200.\n- **min_magnitude**: smallest quake to show. Default 2.5.\n- **radius_miles** and **min_magnitude** are for your local screens only. Biggest In World and Closest To You look everywhere (magnitude 2.5 and up).\n- **latitude** and **longitude**: optional. Fill both to skip the zip lookup, for example outside the U.S. West longitude is negative (38.89 and -77.09).\n\nPress **Test Quake** on the controller to try your programs: a pretend quake, labeled TEST, shows on New Quake for 5 minutes.\n\n**This is not an earthquake early warning system.** Quakes appear minutes after they happen.')
+        self.poly.setCustomParamsDoc('## Earthquake Watch settings\n\n- **zip_code**: your 5 digit U.S. zip code. It is sent to the free zippopotam.us service once to find your map position.\n- **radius_miles**: how far out to look. Default 200.\n- **min_magnitude**: smallest quake to show. Default 2.5.\n- **radius_miles** and **min_magnitude** are for your local screens only. Biggest In World and Closest To You look everywhere (magnitude 2.5 and up).\n- **latitude** and **longitude**: optional. Fill both to skip the zip lookup, for example outside the U.S. West longitude is negative (38.89 and -77.09).\n\nPress **Test Quake** on the controller to try your programs: a pretend quake, labeled TEST, shows on New Quake for 5 minutes.\n\n**This is not an earthquake early warning system.** Quakes appear minutes after they happen.' + "\n\n## Phone alerts (UD Mobile)\n\nSupports direct UD Mobile alerts, with no program to write: a new earthquake within your distance, with its size and how far away it was. Off until you turn them on.\n\n1. On your phone, install the UD Mobile app, sign in to this eisy and allow notifications.\n2. In this plugin's Configuration, add a custom parameter named `phone_alerts` with the value `yes`, and Save.\n3. Optional: to alert one UD Mobile group only, add `alert_group` with the group's name exactly as UD Mobile shows it.\n4. Optional: add `alert_skip` with the alerts you do not want, separated by commas: quake.\n5. Reload the eisy page, open the Earthquake Watch Controller node and press **Send Test Alert**.\n\n## Alexa alerts\n\nSupports Alexa alerts (requires the Alexa Devices plugin): your Echo says the same alerts. Off until you turn them on.\n\n1. Install **Alexa Devices**, version 2.1 or newer, from the eisy plugin store, and sign it in to Amazon. Page: https://github.com/macjeff/alexa-devices-eisy Forum: https://forum.universal-devices.com/topic/47873-alexa-devices-21-speaks-for-other-plugins/\n2. In this plugin's Configuration, add `alexa_alerts` with the value `yes`, and Save.\n3. Choose the Echo: `alexa_device` is its number in the Alexa Devices Target list (empty or 0 = All Devices).\n4. Optional: `alexa_message` for your own wording, with {what} where the alert goes. Start it with `[announce]` for a chime.\n5. Press **Send Test Alert**. The Echo says it within a few seconds.\n\n`alert_skip` applies to both. Alerts are checked once a minute, starting a few minutes after the plugin starts. They are extra notice only.")
         # Additional node classes (eq_nodes, wordbook) -- construct and self.poly.addNode() them from discover()/start() once their real addresses/names are known (run candidate names/addresses through self.poly.getValidName()/getValidAddress() first).
         self.poly.subscribe(self.poly.START, self.__start, address)
         self.poly.subscribe(self.poly.STOP, self.__stop)
@@ -86,6 +86,10 @@ class Controller(udi_interface.Node):
     # --- developer-authored overrides (edit freely; regeneration preserves them) ---
 
     def start(self, *args, **kwargs):
+        import phone_alerts
+        phone_alerts.watch(self, '_params')
+        import say_alerts
+        say_alerts.watch(self, '_params')
         try:
             self.setDriver('ST', 0)
         except Exception:
@@ -139,5 +143,11 @@ class Controller(udi_interface.Node):
     def restart(self, *args, **kwargs):
         threading.Timer(2.0, self.poly.restart).start()
 
+    def testalert(self, *args, **kwargs):
+        import phone_alerts
+        phone_alerts.test(self, '_params')
+        import say_alerts
+        say_alerts.test(self, '_params')
+
     # --- command dispatch (profile cmds.accepts; see udi_interface.Node.runCmd) ---
-    commands = {'REFRESH': refresh, 'TEST': test, 'RESTART': restart}
+    commands = {'REFRESH': refresh, 'TEST': test, 'RESTART': restart, 'TESTALERT': testalert}
