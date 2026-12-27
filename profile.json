@@ -1,0 +1,264 @@
+{
+  "editors": [
+    {
+      "id": "ED_CONTROLLER_ST",
+      "ranges": [
+        {
+          "subset": "0,1",
+          "uom": "25",
+          "names": {
+            "0": "Not Connected",
+            "1": "Connected"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eq_size",
+      "ranges": [
+        {
+          "subset": "0,1,2,3,4,5,6,7",
+          "uom": "25",
+          "names": {
+            "0": "No Quake",
+            "1": "Very Small",
+            "2": "Small",
+            "3": "Light",
+            "4": "Moderate",
+            "5": "Strong",
+            "6": "Major",
+            "7": "Great"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eq_dir",
+      "ranges": [
+        {
+          "subset": "0,1,2,3,4,5,6,7,8",
+          "uom": "25",
+          "names": {
+            "0": "None",
+            "1": "North",
+            "2": "Northeast",
+            "3": "East",
+            "4": "Southeast",
+            "5": "South",
+            "6": "Southwest",
+            "7": "West",
+            "8": "Northwest"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eq_place",
+      "ranges": [
+        {
+          "subset": "0",
+          "uom": "25",
+          "names": {
+            "0": "None"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eq_mag",
+      "ranges": [
+        {
+          "uom": "56",
+          "min": 0,
+          "max": 10,
+          "step": 0.1,
+          "prec": 1
+        }
+      ]
+    },
+    {
+      "id": "eq_mi",
+      "ranges": [
+        {
+          "uom": "116",
+          "min": 0,
+          "max": 15000,
+          "step": 1,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "eq_min",
+      "ranges": [
+        {
+          "uom": "45",
+          "min": 0,
+          "max": 100000,
+          "step": 1,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "eq_count",
+      "ranges": [
+        {
+          "uom": "56",
+          "min": 0,
+          "max": 1000,
+          "step": 1,
+          "prec": 0
+        }
+      ]
+    }
+  ],
+  "nodedefs": [
+    {
+      "id": "controller",
+      "name": "EarthquakeWatch",
+      "icon": "GenericCtl",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Status",
+          "editor": "ED_CONTROLLER_ST"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": [
+          {
+            "id": "REFRESH",
+            "name": "Update Now",
+            "native": "false"
+          },
+          {
+            "id": "TEST",
+            "name": "Test Quake (5 minutes)",
+            "native": "false"
+          },
+          {
+            "id": "RESTART",
+            "name": "Restart Plugin",
+            "native": "false"
+          }
+        ]
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    },
+    {
+      "id": "quake",
+      "name": "Quake",
+      "icon": "Alarm",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Size",
+          "editor": "eq_size"
+        },
+        {
+          "id": "GV1",
+          "name": "Magnitude",
+          "editor": "eq_mag"
+        },
+        {
+          "id": "GV2",
+          "name": "Distance",
+          "editor": "eq_mi"
+        },
+        {
+          "id": "GV3",
+          "name": "Direction From You",
+          "editor": "eq_dir"
+        },
+        {
+          "id": "GV4",
+          "name": "Minutes Ago",
+          "editor": "eq_min"
+        },
+        {
+          "id": "GV5",
+          "name": "Depth",
+          "editor": "eq_mi"
+        },
+        {
+          "id": "GV6",
+          "name": "Place",
+          "editor": "eq_place"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": []
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    },
+    {
+      "id": "latest",
+      "name": "Latest Quake",
+      "icon": "Sensor",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Size",
+          "editor": "eq_size"
+        },
+        {
+          "id": "GV1",
+          "name": "Magnitude",
+          "editor": "eq_mag"
+        },
+        {
+          "id": "GV2",
+          "name": "Distance",
+          "editor": "eq_mi"
+        },
+        {
+          "id": "GV3",
+          "name": "Direction From You",
+          "editor": "eq_dir"
+        },
+        {
+          "id": "GV4",
+          "name": "Minutes Ago",
+          "editor": "eq_min"
+        },
+        {
+          "id": "GV5",
+          "name": "Depth",
+          "editor": "eq_mi"
+        },
+        {
+          "id": "GV6",
+          "name": "Place",
+          "editor": "eq_place"
+        },
+        {
+          "id": "GV7",
+          "name": "Quakes Last 24 Hours",
+          "editor": "eq_count"
+        },
+        {
+          "id": "GV8",
+          "name": "Quakes Last 7 Days",
+          "editor": "eq_count"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": []
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    }
+  ]
+}
