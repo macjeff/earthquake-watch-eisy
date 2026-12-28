@@ -22,8 +22,6 @@ Setup: enter your ZIP code and Save. Outside the U.S., enter your latitude and l
 
 Good to know: this is not an early warning system. Quakes appear minutes after they happen, numbers can change as the U.S. Geological Survey reviews them, and internet, power or the service can fail, so do not rely on it for safety. Your ZIP code is sent to the free zippopotam.us service (place data from GeoNames, CC BY 4.0) to find your map position. Earthquake data courtesy of the U.S. Geological Survey. Not affiliated with them.
 
-FULLY COMPATIBLE WITH NEW EISY PLUGINS.
-
 ## Phone alerts (UD Mobile)
 
 Supports direct UD Mobile alerts, with no program to write: a new earthquake within your distance (size and how far away), a big earthquake (magnitude 6 or more) anywhere in the world in the last 24 hours, and the earthquake data not answering. Off until you turn them on.
@@ -68,3 +66,5 @@ The messages this plugin shows on its own page about a problem (a failed sign-in
 
 1.0.0 - December 27, 2026
 - First store release.
+
+FULLY COMPATIBLE WITH NEW EISY PLUGINS.
