@@ -314,8 +314,8 @@ def refresh_now(ctl):
         except Exception as ex:
             ctl._fails += 1
             LOGGER.warning('Earthquake Watch: cannot read USGS: %s', ex)
-            ctl.setDriver('ST', 0)
             if ctl._fails >= 3:
+                ctl.setDriver('ST', 0)
                 notice(ctl, 'Earthquake Watch cannot read the U.S. Geological Survey. Values may be old.')
             draw(ctl)
             return

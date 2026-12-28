@@ -101,6 +101,12 @@ def check(ctl, p, state):
         if label in hours and not hours[label][0] <= hour < hours[label][1]:
             continue  # held until a sensible hour
         mine = [n for n in nodes if n.id == nodedef and (nodedef == 'controller' or connected)]
+        only = getattr(alert_rules, 'ONLY', {}).get(label)
+        if only:
+            mine = [n for n in mine if n.address in only]
+        age = getattr(alert_rules, 'AGE', {}).get(label)
+        if age:
+            mine = [n for n in mine if (_number(n, age[0]) if _number(n, age[0]) is not None else 10**9) <= age[1]]
         if bad == 'new':  # one alert for each new name among the nodes
             if not mine or time.time() < getattr(ctl, '_test_until', 0) + 120:
                 continue  # never send a pretend warning

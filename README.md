@@ -1,6 +1,6 @@
 # Earthquake Watch for eisy
 
-NEW in 1.1: Now supports UD Mobile and Alexa direct alerts (requires the [Alexa Devices plugin](https://github.com/macjeff/alexa-devices-eisy)).
+NEW in 1.1.3: Big earthquake and data-not-answering alerts, plus an optional daily report. NEW in 1.1: Now supports UD Mobile and Alexa direct alerts (requires the [Alexa Devices plugin](https://github.com/macjeff/alexa-devices-eisy)).
 
 ![Earthquake Watch](earthquake-watch.png)
 
@@ -26,12 +26,12 @@ FULLY COMPATIBLE WITH NEW EISY PLUGINS.
 
 ## Phone alerts (UD Mobile)
 
-Supports direct UD Mobile alerts, with no program to write: a new earthquake within your distance, with its size and how far away it was. Off until you turn them on.
+Supports direct UD Mobile alerts, with no program to write: a new earthquake within your distance (size and how far away), a big earthquake (magnitude 6 or more) anywhere in the world in the last 24 hours, and the earthquake data not answering. Off until you turn them on.
 
 1. On your phone, install the UD Mobile app, sign in to this eisy and allow notifications.
 2. In this plugin's Configuration, add a custom parameter named `phone_alerts` with the value `yes`, and Save.
 3. Optional: to alert one UD Mobile group only, add `alert_group` with the group's name exactly as UD Mobile shows it.
-4. Optional: add `alert_skip` with the alerts you do not want, separated by commas: quake.
+4. Optional: add `alert_skip` with the alerts you do not want, separated by commas: quake (near you), world quake (big ones anywhere), quake feed (data not answering).
 5. Reload the eisy page, open the Earthquake Watch Controller node and press **Send Test Alert**.
 
 ## Alexa alerts
@@ -46,11 +46,20 @@ Supports Alexa alerts (requires the Alexa Devices plugin): your Echo or speaker 
 
 `alert_skip` applies to both. Alerts are checked once a minute, starting a few minutes after the plugin starts. They are extra notice only.
 
+## Daily report
+
+For one message a day with the quake count near you in the last 24 hours and 7 days, the closest quake and the biggest one in the world this week, add the setting `report_time` with a time such as `7:00 AM` or `07:00`, and Save. It goes to UD Mobile if `phone_alerts` is yes and is spoken if `alexa_alerts` is yes. Optional: `report_group` sends it to another UD Mobile group than `alert_group`. Without `report_time` there is no report. To try it now, press **Send Test Alert** on the controller node; it sends the report too. If the plugin was not running at that time, the report waits for the next day.
+
 ## Plugin notices
 
 The messages this plugin shows on its own page about a problem (a failed sign-in, a lost connection and the like) can also alert you. Each is a separate setting, off until you add it: add a custom parameter named `Alert on plugin problem to UD Mobile` with the value `yes`, and/or one named `Alert on plugin problem to Alexa` with the value `yes`, then Save. Optional: `notice_group` sends the UD Mobile ones to another group than `alert_group`. Each problem is sent once, when it first appears. Alexa speaks on the Echo or speaker group set in `alexa_device` (empty or 0 is All Devices) and needs the Alexa Devices plugin.
 
 ## Changelog
+
+### 1.1.3 - December 28, 2026
+
+- New alerts: a big earthquake (magnitude 6 or more) anywhere in the world in the last 24 hours, and the earthquake data not answering. `alert_skip` can turn each off.
+- New daily report: add `report_time` for one message a day with the quake counts, the closest quake and the biggest in the world this week.
 
 ### 1.1.0 - December 27, 2026
 
